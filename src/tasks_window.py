@@ -24,7 +24,7 @@ def win_two():
 
         with open("set_time.csv", "r") as csvfile:
             fst_line = next(csv.reader(csvfile))
-        if fst_line[0] != "Empty":
+        if fst_line[0] != "NONSENSE":
             time_to_assign = int(fst_line[0]) - int(fst_line[1])
 
         ddd.add_separator(label="Все задачи")

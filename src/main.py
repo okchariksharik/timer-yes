@@ -47,7 +47,7 @@ while dpg.is_dearpygui_running():
         vline = next(csv.reader(foola))
         print(vline)
 
-    if vline[0] != "Empty":
+    if vline[0] != "HEUIAUOLO":
         with open("set_time.csv", "r") as csvfile:
             diffline = next(csv.reader(csvfile))
         set_to = float(diffline[0])
@@ -59,7 +59,7 @@ while dpg.is_dearpygui_running():
         else:
             dpg.set_value("session_timer", to_pass)
     else:
-        dpg.set_value("session_timer", "Сессия не была начата")
+        dpg.set_value("session_timer", "Не было начато")
 
     dpg.render_dearpygui_frame()
 

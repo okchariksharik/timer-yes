@@ -5,12 +5,12 @@ from tasks_window import win_two
 
 time_overall, amount_of_breaks, break_length = 0, 0, 0
 
-time_to_assign, tasks = "Пока нет", []
+time_to_assign, tasks = "Минут не введено", []
 
 def save_info(sender, app_data, user_data):
     global time_overall, amount_of_breaks, break_length
     time_overall = dgg.get_value("time_overall")
-    amount_of_breaks = dgg.get_value("amount_of_breaks")
+    amount_of_breaks = 0
     break_length = dgg.get_value("break_length")
 
     with open("set_time.csv", "w") as csvfile:
@@ -34,6 +34,8 @@ def time_form(sender, app_data, user_data):
     with dgg.window(tag="time_form", width=360, height=213, pos=(0, 0), no_move=True, no_resize=True, no_collapse=True, on_close=close_time_form, label="Вводим данные о времени", modal=True):
         dgg.add_text("Общее время")
         dgg.add_input_text(tag="time_overall")
+        #dgg.add_text("Время на перерывы")
+        #dgg.add_input_text(tag="amount_of_breaks")
         dgg.add_button(label="Сохранить", callback=save_info)
 
 def add_task(sender, app_data, user_data):
@@ -69,7 +71,7 @@ def task_form():
 
         with open("set_time.csv", "r") as csvfile:
             fst_line = next(csv.reader(csvfile))
-        if fst_line[0] != "Empty":
+        if fst_line[0] != "NONSENSE":
             time_to_assign = int(fst_line[0]) - int(fst_line[1])
 
         tasks = []

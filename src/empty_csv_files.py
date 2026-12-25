@@ -11,12 +11,8 @@ def empty_csv_files():
 
     with open("time_air.csv", "w") as csvfile:
         csvwriter = csv.writer(csvfile)
-        csvwriter.writerow(["Empty"])
+        csvwriter.writerow(["HEUIAUOLO"])
 
     with open("set_time.csv", "w") as csvfile:
         csvwriter = csv.writer(csvfile)
-        csvwriter.writerow(["Empty"])
-
-    with open("breaks.csv", "w") as csvfile:
-        csvwriter = csv.writer(csvfile)
-        csvwriter.writerow([0, 0])
+        csvwriter.writerow(["NONSENSE"])
